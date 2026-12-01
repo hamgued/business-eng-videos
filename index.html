@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>English for Business videos</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, plain course hub for B1–B2 students
+   IDEA: a row of title slides, each with its handout card underneath
+   PICTURE: flat teal video tiles echoing the videos' own title slides
+   COLOUR and TYPE: LAB tokens, teal #069494 only; DM Sans
+   LAYOUT: header, teal hero, 3/2/1 card grid, dark footer */
+:root{
+  color-scheme:light;
+  --lab-teal:#069494;
+  --lab-teal-dark:#04706f;
+  --lab-teal-light:#e6f7f7;
+  --lab-black:#1a1a1a;
+  --lab-white:#ffffff;
+  --lab-grey-mid:#555555;
+  --lab-grey-light:#f5f5f5;
+  --lab-grey-border:#e0e0e0;
+  --lab-footer-bg:#1a1a1a;
+  --lab-footer-text:#cccccc;
+  --link:#069494;
+}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--lab-grey-light);color:var(--lab-black);font:16px/1.55 'DM Sans','Helvetica Neue',Arial,sans-serif;overflow-x:clip}
+a{color:var(--link)}
+a:focus-visible{outline:3px solid var(--lab-teal);outline-offset:3px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(4vw,16px)}
+
+header.top{position:sticky;top:0;z-index:5;background:var(--lab-white);border-bottom:1px solid var(--lab-grey-border)}
+header.top .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;padding-block:12px}
+.brand{font-weight:700;font-size:.875rem}
+.credit{font-size:.875rem;color:var(--lab-grey-mid)}
+
+.hero{background:var(--lab-teal);color:#fff;padding:72px 0;text-align:center}
+.hero .label{font-size:.875rem;font-weight:700;margin:0 auto 8px}
+.hero h1{font-size:clamp(2rem,5vw,2.75rem);line-height:1.1;margin:0 0 20px;text-wrap:balance}
+.hero p{max-width:62ch;margin:0 auto;font-size:1.125rem}
+.hero a{color:#fff;font-weight:700}
+.hero .hero-credit{font-size:.9375rem;margin-top:24px}
+.hero .hero-credit a{font-weight:400;text-decoration:none}
+.hero .hero-credit a:hover{text-decoration:underline}
+
+main{padding:64px 0}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;list-style:none;margin:0;padding:0}
+.item{display:flex;flex-direction:column;gap:0}
+
+.player{position:relative;aspect-ratio:16/9;background:var(--lab-teal)}
+.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.card h2{font-size:1.25rem;line-height:1.2;margin:0 0 4px;text-wrap:balance}
+.card .len{font-size:.875rem;color:var(--lab-grey-mid);margin:0 0 16px}
+
+.card{flex:1;background:var(--lab-white);border:1px solid var(--lab-grey-border);border-top:0;padding:24px}
+.card h3{font-size:1rem;margin:0 0 6px}
+.card p{margin:0 0 12px}
+.card ul{margin:0;padding-left:1.1em}
+.card li{margin-bottom:4px}
+.card li::marker{color:var(--lab-teal)}
+
+footer{background:var(--lab-footer-bg);color:var(--lab-footer-text);padding:40px 0;font-size:.9375rem;text-align:center}
+footer a{color:var(--lab-teal);text-decoration:none}
+footer a:hover{text-decoration:underline}
+footer p{margin:0 0 12px}
+footer p:last-child{margin-bottom:0}
+
+@media(max-width:768px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.hero,main{padding:40px 0}.grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <span class="brand">English for Business</span>
+    <span class="credit">Designed by <a href="https://www.linkedin.com/in/hagu1/" target="_blank" rel="noopener">Hamid Guedra</a> (Language Centre, <a href="https://lab.fi/en" target="_blank" rel="noopener">LAB University of Applied Sciences</a>)</span>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <p class="label">Video playlist</p>
+    <h1>English for Business videos</h1>
+    <p>Seven short videos, about three minutes each. Watch them here on this page. The card under each video tells you what it covers. You can also open the <a href="https://www.youtube.com/playlist?list=PLGFpgQ4hlJMk" target="_blank" rel="noopener">whole playlist</a>.</p>
+    <p class="hero-credit">Designed by <a href="https://www.linkedin.com/in/hagu1/" target="_blank" rel="noopener">Hamid Guedra</a> (Language Centre, <a href="https://lab.fi/en" target="_blank" rel="noopener">LAB University of Applied Sciences</a>)</p>
+  </div>
+</section>
+
+<main>
+  <div class="wrap">
+    <ul class="grid" id="list"></ul>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Designed by <a href="https://www.linkedin.com/in/hagu1/" target="_blank" rel="noopener">Hamid Guedra</a> (Language Centre, <a href="https://lab.fi/en" target="_blank" rel="noopener">LAB University of Applied Sciences</a>)</p>
+    <p>Broken link? Contact <em>hamid.guedra@lab.fi</em></p>
+    <p>Created with Claude Opus 5.5.</p>
+  </div>
+</footer>
+
+<script>
+{
+const videos = [
+  { id:"6wK23eTXuqU", title:"Getting a job, working with others", len:"2:58",
+    sum:"How to apply for a job, talk about your skills, prepare for an interview, meet people at a business fair, and give feedback at work.",
+    pts:["A CV lists what you have done. A cover letter explains why that makes you right for this job.",
+         "Make a skill believable: name the skill, give one example, say the result.",
+         "Give feedback about the work, not the person."] },
+  { id:"lsjlUsybsVE", title:"Business English Basics", len:"3:16",
+    sum:"What business English is, where we use it, and why the way you say things matters.",
+    pts:["At work, requests often sound like questions: “Could you send this by Friday, please?”",
+         "Some safe phrases work almost everywhere: “Would it be possible to…?”",
+         "Six topics: where we use it, how it is different, vocabulary, politeness and culture, spoken and written, why it is useful."] },
+  { id:"x03VbbVBa3Y", title:"Pitching Basics", len:"2:52",
+    sum:"How to turn a business model into a short talk, using five parts in order.",
+    pts:["The five parts: Attention, Need, Solution, Visualization, Action.",
+         "Start with a hook: a question, a surprising fact or a very short story.",
+         "Based on Monroe’s Motivated Sequence."] },
+  { id:"ZTYtjHe5T0s", title:"Charts, Graphs, Data Basics", len:"2:50",
+    sum:"How to choose the right chart for your question, and how to describe it in English.",
+    pts:["Bar chart: separate categories. Line graph: change over time. Pie chart: parts of one whole. Histogram: how values are spread. Scatter plot: two things connected.",
+         "Describe a chart in four steps, starting with what it shows and the main pattern.",
+         "Verbs of change: rise, increase, fall, drop, peak, level off."] },
+  { id:"tnwtOSMHi2o", title:"Business Meeting Basics", len:"2:45",
+    sum:"How to take part in a meeting, chair it, reach decisions, and write them down.",
+    pts:["Meeting roles: chair, minute taker, timekeeper, participant.",
+         "Useful phrases: “In my view…”, “I see your point, but…”, “Sorry to interrupt, could I just add something?”",
+         "A meeting from start to finish: before the meeting, opening, taking part, decisions and actions, closing and follow-up."] },
+  { id:"gopOw9doOzM", title:"Professional Emails Basics", len:"2:30",
+    sum:"The most common written task in any workplace: how to build a clear professional email.",
+    pts:["Five parts, in this order: subject line, greeting, opening sentence, body, closing.",
+         "Make the subject line clear and specific. Say why you are writing in the first sentence.",
+         "Leave out phrases that add nothing, such as “I hope this email finds you well.”"] },
+  { id:"GK2M1HU6EW4", title:"Business Model Canvas", len:"2:36",
+    sum:"How to describe how a business works on one page, using the nine blocks of the canvas.",
+    pts:["The customer side: who you serve, and how (for example value propositions, channels, customer segments).",
+         "The business side: what you need to make it work (key activities, key resources, key partners).",
+         "Based on Osterwalder and Pigneur (2010), Business Model Generation."] }
+];
+
+const esc = s => s.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+
+document.getElementById('list').innerHTML = videos.map(v => `
+  <li class="item">
+    <div class="player">
+      <iframe src="https://www.youtube-nocookie.com/embed/${v.id}?rel=0" title="${esc(v.title)}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="card">
+      <h2>${esc(v.title)}</h2>
+      <p class="len">${v.len}</p>
+      <h3>What it covers</h3>
+      <p>${esc(v.sum)}</p>
+      <ul>${v.pts.map(p => `<li>${esc(p)}</li>`).join('')}</ul>
+    </div>
+  </li>`).join('');
+}
+</script>
+</body>
+</html>
